@@ -46,7 +46,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 // ── Data Loading ───────────────────────────────────────────────
 async function loadData() {
   try {
-    const resp = await fetch('../output/lumos_results.json');
+    // Try co-located file first (GitHub Pages), then pipeline output (local dev)
+    let resp = await fetch('./lumos_results.json');
+    if (!resp.ok) resp = await fetch('../output/lumos_results.json');
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     DATA = await resp.json();
     renderAll();
