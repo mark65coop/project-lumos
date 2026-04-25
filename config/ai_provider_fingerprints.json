@@ -1,0 +1,179 @@
+{
+  "providers": {
+    "openai": {
+      "name": "OpenAI (ChatGPT / GPT API)",
+      "hostnames": [
+        "api.openai.com",
+        "chatgpt.com",
+        "chat.openai.com",
+        "cdn.openai.com",
+        "files.oaiusercontent.com"
+      ],
+      "ip_prefixes": ["13.107.238", "20.168.45", "20.29.178", "52.226."],
+      "risk_level": "critical",
+      "category": "general_purpose_llm",
+      "compliance": {
+        "eu_ai_act": "non_compliant",
+        "traiga": "non_compliant",
+        "notes": "No enterprise data processing agreement. User data may be used for training."
+      },
+      "traffic_signature": {
+        "bytes_out_range": [2000, 65000],
+        "bytes_in_range": [5000, 150000],
+        "duration_range_sec": [8, 120],
+        "out_in_ratio_range": [0.15, 0.7],
+        "pattern": "burst_outbound_streaming_inbound",
+        "iat_std_range": [5, 50]
+      }
+    },
+    "anthropic": {
+      "name": "Anthropic (Claude)",
+      "hostnames": [
+        "api.anthropic.com",
+        "claude.ai",
+        "cdn.anthropic.com"
+      ],
+      "ip_prefixes": ["104.28.14", "104.28.15", "172.64.", "162.159."],
+      "risk_level": "high",
+      "category": "general_purpose_llm",
+      "compliance": {
+        "eu_ai_act": "partial",
+        "traiga": "non_compliant",
+        "notes": "Constitutional AI alignment. No enterprise DPA on consumer tier."
+      },
+      "traffic_signature": {
+        "bytes_out_range": [1500, 55000],
+        "bytes_in_range": [4000, 200000],
+        "duration_range_sec": [5, 180],
+        "out_in_ratio_range": [0.1, 0.5],
+        "pattern": "burst_outbound_streaming_inbound",
+        "iat_std_range": [3, 40]
+      }
+    },
+    "google_ai_studio": {
+      "name": "Google AI Studio (Gemini)",
+      "hostnames": [
+        "generativelanguage.googleapis.com",
+        "aistudio.google.com",
+        "gemini.google.com"
+      ],
+      "ip_prefixes": ["142.250.", "172.217.", "216.58.", "74.125."],
+      "risk_level": "high",
+      "category": "general_purpose_llm",
+      "compliance": {
+        "eu_ai_act": "partial",
+        "traiga": "non_compliant",
+        "notes": "Consumer API tier. Data handling governed by Google TOS, not enterprise agreement."
+      },
+      "traffic_signature": {
+        "bytes_out_range": [1000, 45000],
+        "bytes_in_range": [3000, 180000],
+        "duration_range_sec": [3, 90],
+        "out_in_ratio_range": [0.08, 0.45],
+        "pattern": "burst_outbound_streaming_inbound",
+        "iat_std_range": [4, 35]
+      }
+    },
+    "huggingface": {
+      "name": "Hugging Face Inference API",
+      "hostnames": [
+        "api-inference.huggingface.co",
+        "huggingface.co"
+      ],
+      "ip_prefixes": ["54.164.", "34.232.", "3.213."],
+      "risk_level": "medium",
+      "category": "model_hosting",
+      "compliance": {
+        "eu_ai_act": "unknown",
+        "traiga": "unknown",
+        "notes": "Open model hosting platform. Compliance depends on specific model used."
+      },
+      "traffic_signature": {
+        "bytes_out_range": [500, 30000],
+        "bytes_in_range": [1000, 100000],
+        "duration_range_sec": [2, 60],
+        "out_in_ratio_range": [0.1, 0.6],
+        "pattern": "request_response",
+        "iat_std_range": [10, 80]
+      }
+    },
+    "replicate": {
+      "name": "Replicate",
+      "hostnames": [
+        "api.replicate.com",
+        "replicate.delivery"
+      ],
+      "ip_prefixes": ["76.76.", "64.71."],
+      "risk_level": "medium",
+      "category": "model_hosting",
+      "compliance": {
+        "eu_ai_act": "unknown",
+        "traiga": "unknown",
+        "notes": "Cloud model execution platform. No data residency guarantees."
+      },
+      "traffic_signature": {
+        "bytes_out_range": [500, 25000],
+        "bytes_in_range": [2000, 80000],
+        "duration_range_sec": [5, 90],
+        "out_in_ratio_range": [0.1, 0.5],
+        "pattern": "polling_response",
+        "iat_std_range": [15, 100]
+      }
+    },
+    "cursor_ai": {
+      "name": "Cursor AI (Coding Assistant)",
+      "hostnames": [
+        "api2.cursor.sh",
+        "cursor.sh"
+      ],
+      "ip_prefixes": ["76.76.21", "18.165."],
+      "risk_level": "critical",
+      "category": "ai_coding_assistant",
+      "compliance": {
+        "eu_ai_act": "non_compliant",
+        "traiga": "non_compliant",
+        "notes": "Source code transmitted to external LLM. Extreme IP exfiltration risk."
+      },
+      "traffic_signature": {
+        "bytes_out_range": [5000, 100000],
+        "bytes_in_range": [8000, 250000],
+        "duration_range_sec": [10, 300],
+        "out_in_ratio_range": [0.2, 0.8],
+        "pattern": "burst_outbound_streaming_inbound",
+        "iat_std_range": [8, 60]
+      }
+    },
+    "microsoft_copilot": {
+      "name": "Microsoft 365 Copilot (Approved)",
+      "hostnames": [
+        "copilot.microsoft.com",
+        "substrate.office.com",
+        "bing.com"
+      ],
+      "ip_prefixes": ["13.107.", "52.108.", "204.79."],
+      "risk_level": "approved",
+      "category": "enterprise_ai",
+      "compliance": {
+        "eu_ai_act": "compliant",
+        "traiga": "compliant",
+        "notes": "Enterprise agreement in place. Data processed within tenant boundary."
+      },
+      "traffic_signature": {
+        "bytes_out_range": [1000, 40000],
+        "bytes_in_range": [3000, 120000],
+        "duration_range_sec": [3, 60],
+        "out_in_ratio_range": [0.1, 0.5],
+        "pattern": "burst_outbound_streaming_inbound",
+        "iat_std_range": [5, 45]
+      }
+    }
+  },
+  "approved_providers": ["microsoft_copilot"],
+  "risk_weights": {
+    "critical": 1.0,
+    "high": 0.75,
+    "medium": 0.5,
+    "low": 0.25,
+    "approved": 0.0
+  }
+}
