@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Project Lumos - AI-Powered Security Posture Management for Shadow AI Discovery">
+  <title>Project Lumos — Shadow AI Discovery Dashboard</title>
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ============================================================ -->
+  <!-- Sidebar (Adminator-style)                                     -->
+  <!-- ============================================================ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand">
+        <i class="bi bi-shield-lock-fill brand-icon"></i>
+        <span class="brand-text">LUMOS</span>
+      </div>
+      <span class="brand-subtitle">AI-SPM Platform</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul class="nav-list">
+        <li class="nav-item active">
+          <a href="#" data-section="overview"><i class="bi bi-grid-1x2-fill"></i> Overview</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" data-section="clusters"><i class="bi bi-diagram-3-fill"></i> Cluster Analysis</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" data-section="providers"><i class="bi bi-exclamation-triangle-fill"></i> Shadow AI Providers</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" data-section="compliance"><i class="bi bi-clipboard-check-fill"></i> Compliance</a>
+        </li>
+        <li class="nav-item">
+          <a href="#" data-section="model"><i class="bi bi-cpu-fill"></i> ML Model</a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="scan-status">
+          <div class="status-dot"></div>
+          <span>Last Scan: Just Now</span>
+        </div>
+        <div class="version-tag">v1.0.0 · K-Means Engine</div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ============================================================ -->
+  <!-- Main Content                                                  -->
+  <!-- ============================================================ -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="topbar-title">
+        <h1 id="pageTitle">Security Overview</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-sm btn-outline-light" id="themeToggle" title="Toggle Theme">
+          <i class="bi bi-moon-fill"></i>
+        </button>
+        <button class="btn btn-sm btn-outline-info" id="startTourBtn" title="Start Guided Tour">
+          <i class="bi bi-play-circle-fill"></i> Start Tour
+        </button>
+        <button class="btn btn-sm btn-primary" id="runScanBtn">
+          <i class="bi bi-arrow-repeat"></i> Run Scan
+        </button>
+      </div>
+    </header>
+
+    <!-- Content Sections -->
+    <div class="content-wrapper">
+      <!-- ========== OVERVIEW SECTION ========== -->
+      <section class="content-section active" id="section-overview">
+        <!-- Summary Cards Row -->
+        <div class="row g-3 mb-4" id="summaryCards">
+          <div class="col-xl-3 col-md-6">
+            <div class="dash-card summary-card">
+              <div class="summary-icon bg-info-subtle"><i class="bi bi-activity"></i></div>
+              <div class="summary-body">
+                <span class="summary-label">Flows Analyzed</span>
+                <span class="summary-value" id="totalFlows">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="dash-card summary-card">
+              <div class="summary-icon bg-danger-subtle"><i class="bi bi-shield-exclamation"></i></div>
+              <div class="summary-body">
+                <span class="summary-label">Shadow AI Detected</span>
+                <span class="summary-value text-danger" id="shadowCount">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="dash-card summary-card">
+              <div class="summary-icon" id="riskIcon"><i class="bi bi-speedometer2"></i></div>
+              <div class="summary-body">
+                <span class="summary-label">Risk Level</span>
+                <span class="summary-value" id="riskLevel">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-3 col-md-6">
+            <div class="dash-card summary-card">
+              <div class="summary-icon bg-success-subtle"><i class="bi bi-clipboard-check"></i></div>
+              <div class="summary-body">
+                <span class="summary-label">Compliance Score</span>
+                <span class="summary-value" id="complianceScore">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row 1 -->
+        <div class="row g-3 mb-4">
+          <div class="col-xl-8">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-graph-up"></i> Traffic Timeline (24h)</h2>
+              </div>
+              <div class="card-body-custom">
+                <canvas id="timelineChart" height="280"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-pie-chart-fill"></i> Traffic Classification</h2>
+              </div>
+              <div class="card-body-custom">
+                <canvas id="clusterDonut" height="280"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row 2 -->
+        <div class="row g-3 mb-4">
+          <div class="col-xl-6">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-exclamation-diamond-fill"></i> Shadow AI Providers</h2>
+              </div>
+              <div class="card-body-custom">
+                <canvas id="providerBar" height="260"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-6">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-shield-fill-check"></i> Detection Performance</h2>
+              </div>
+              <div class="card-body-custom" id="metricsPanel">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== CLUSTER ANALYSIS SECTION ========== -->
+      <section class="content-section" id="section-clusters">
+        <div class="row g-3 mb-4">
+          <div class="col-xl-8">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-scatter-chart"></i> PCA Cluster Visualization</h2>
+                <span class="badge bg-primary" id="pcaVariance"></span>
+              </div>
+              <div class="card-body-custom">
+                <canvas id="scatterChart" height="420"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-list-check"></i> Cluster Legend</h2>
+              </div>
+              <div class="card-body-custom" id="clusterLegend">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-xl-6">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-bar-chart-line-fill"></i> Elbow Method (Inertia)</h2>
+              </div>
+              <div class="card-body-custom">
+                <canvas id="elbowChart" height="260"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-6">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-graph-up-arrow"></i> Silhouette Scores</h2>
+              </div>
+              <div class="card-body-custom">
+                <canvas id="silhouetteChart" height="260"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PROVIDERS SECTION ========== -->
+      <section class="content-section" id="section-providers">
+        <div class="row g-3" id="providerCards">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- ========== COMPLIANCE SECTION ========== -->
+      <section class="content-section" id="section-compliance">
+        <div class="row g-3 mb-4">
+          <div class="col-xl-6">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-building-fill"></i> EU AI Act Status</h2>
+              </div>
+              <div class="card-body-custom" id="euAiActPanel">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-6">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-star-fill"></i> TRAIGA Status</h2>
+              </div>
+              <div class="card-body-custom" id="traigaPanel">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-12">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-table"></i> Compliance Detail Matrix</h2>
+              </div>
+              <div class="card-body-custom table-responsive">
+                <table class="table table-dark table-hover" id="complianceTable">
+                  <thead>
+                    <tr>
+                      <th>Provider</th>
+                      <th>Category</th>
+                      <th>Flows</th>
+                      <th>Data Volume</th>
+                      <th>EU AI Act</th>
+                      <th>TRAIGA</th>
+                      <th>Risk</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ML MODEL SECTION ========== -->
+      <section class="content-section" id="section-model">
+        <div class="row g-3 mb-4">
+          <div class="col-xl-4">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-info-circle-fill"></i> Pipeline Info</h2>
+              </div>
+              <div class="card-body-custom" id="pipelineInfo">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-list-ol"></i> Features Used</h2>
+              </div>
+              <div class="card-body-custom" id="featuresPanel">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-4">
+            <div class="dash-card">
+              <div class="card-header-custom">
+                <h2 class="card-title-custom"><i class="bi bi-bullseye"></i> Confusion Matrix</h2>
+              </div>
+              <div class="card-body-custom" id="confusionMatrix">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Tour Overlay -->
+  <div id="tour-overlay">
+    <div class="tour-inner">
+      <div class="tour-step-num" id="tourStepNum"></div>
+      <div class="tour-text">
+        <div class="tour-title" id="tourTitle"></div>
+        <p class="tour-desc" id="tourDesc"></p>
+      </div>
+    </div>
+  </div>
+  <div id="tour-progress"></div>
+
+  <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
